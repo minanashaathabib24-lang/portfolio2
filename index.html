@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mina Nashaat | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* 🎨 Global Styles & Colors */
+        :root {
+            --dark-bg: #10121a;
+            --dark-primary: #191c26;
+            --text-color: #e0e0e0;
+            --accent-blue: #00bfff;
+            --accent-yellow: #ffc107;
+            --card-bg: rgba(25, 28, 38, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 💥 Geometric shapes */
+        .shape {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+        .shape.one {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            background: var(--accent-blue);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        .shape.two {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            right: -50px;
+            background: var(--accent-yellow);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            animation-direction: reverse;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 🔝 Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(16, 18, 26, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+        .logo {
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: var(--text-color);
+            margin-left: 1.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-blue);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; }
+        nav a:hover { color: var(--accent-blue); }
+
+        /* 🌟 Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 4rem;
+            position: relative;
+        }
+        .hero .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid rgba(0, 191, 255, 0.7);
+            box-shadow: 0 0 35px rgba(0, 191, 255, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .hero .profile-img:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 0 50px rgba(0, 191, 255, 0.8);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 1.5rem 0 0.5rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .roles {
+            color: var(--accent-yellow);
+            font-size: 1.4rem;
+            font-weight: 600;
+            animation: typing 4s steps(20, end) infinite, blink-caret 0.75s step-end infinite;
+            overflow: hidden;
+            border-right: .15em solid var(--accent-yellow);
+            white-space: nowrap;
+            width: fit-content;
+            margin: auto;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent-yellow); }
+        }
+        .location {
+            font-size: 1rem;
+            color: #aaa;
+        }
+        .social-icons { margin-top: 1.5rem; }
+        .social-icons a {
+            margin: 0 0.8rem;
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: color 0.3s ease, transform 0.2s;
+        }
+        .social-icons a:hover { color: var(--accent-blue); transform: translateY(-5px); }
+
+        /* 🎯 Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 2.5rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--accent-blue), #1e90ff);
+            color: #fff;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 191, 255, 0.3);
+            transition: background 0.3s ease, transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            background: linear-gradient(45deg, #1e90ff, var(--accent-blue));
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.5);
+        }
+
+        /* 📂 Sections */
+        .page-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 5rem 1rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        .page-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-section h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .page-section h2::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 4px;
+            background-color: var(--accent-yellow);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        /* 🏷️ Skills - Box */
+        .skills-box {
+            background: var(--dark-primary);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 5rem auto;
+            max-width: 1100px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .skills-box h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .skills-box h2::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 4px;
+            background-color: var(--accent-yellow);
+            bottom: 0;
+            left: 10%;
+            border-radius: 2px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        .skill-item {
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid var(--accent-blue);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .skill-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(0, 191, 255, 0.25);
+        }
+
+        /* 🗂️ Cards & Experience */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s;
+        }
+        .card:hover {
+            background: rgba(0, 191, 255, 0.1);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 191, 255, 0.2);
+        }
+        .card h3 {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            margin-top: 0;
+        }
+        .card p {
+            color: #c0c0c0;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .projects-grid a { text-decoration: none; color: inherit; }
+
+        /* ✅ Why Me List */
+        .why-me-list ul { list-style: none; padding: 0; }
+        .why-me-list li {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            position: relative;
+            border-left: 3px solid var(--accent-yellow);
+            padding-left: 15px;
+        }
+        .why-me-list li strong { color: var(--accent-blue); }
+        .why-me-list p {
+            color: var(--accent-yellow);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* ⚡ Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            color: #aaa;
+            background: var(--dark-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Mina Nashaat</div>
+            <div>
+                <a href="#about">About</a>
+                <a href="#why-me">Why Me?</a>
+                <a href="#services">Services</a>
+                <a href="#skills-box">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero page-section" id="hero">
+        <img src="Gemini.png" alt="Mina Nashaat" class="profile-img">
+        <h1>Mina Nashaat</h1>
+        <p class="roles">Data Engineer | Data Analyst | Data Scientist</p>
+        <p class="location">Cairo, Egypt</p>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/mina-nashaat-901638364" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/your-github-handle" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:minannjnnj@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="tel:+201224824244"><i class="fas fa-phone"></i></a>
+        </div>
+        <a class="btn" href="Mina_Nashaat_Data_Analyst_CV.pdf" download>Download My CV</a>
+    </section>
+
+    <section id="about" class="page-section">
+        <h2>About Me</h2>
+        <p>
+            I'm a passionate <strong>Entry-level Data Analyst | Business Intelligence Analyst</strong> with a strong foundation in a wide range of tools and technologies including <strong>Python, SQL, Power BI, and Tableau</strong>. My journey in data analytics has been fueled by a solid academic background, highlighted by a professional training from the <strong>National Telecommunication Institute (NTI)</strong> where I scored 98% and completed 8+ real-world projects. I excel in transforming raw data into clear, actionable insights through <strong>ETL processes, data visualization, and statistical analysis</strong>. I am dedicated to helping businesses make data-driven decisions that lead to tangible growth and success.
+        </p>
+    </section>
+        
+    <section id="education" class="page-section">
+        <h2>Education</h2>
+  <div class="card">
+    <h3>Bachelor of Computer Science – Beni Suief University</h3>
+    <p>Currently pursuing a Bachelor's degree in Computer Science with a strong focus on <strong>Data Analytics, Programming, and Database Systems</strong>. Developing solid problem-solving and analytical skills through academic and practical projects.</p>
+    <p><strong>Expected Graduation:</strong> 2026</p>
+  </div>
+    </section>
+
+
+        <section id="experience" class="page-section">
+        <h2>Experience</h2>
+        <div class="card">
+            <h3>Data Analyst Intern – National Telecommunication Institute (NTI)</h3>
+            <p>
+                Applied advanced data analysis techniques to extract valuable insights and build impactful dashboards, contributing to a 98% score in the professional training program.
+            </p>
+        </div>
+        <div class="card">
+            <h3>Intern – Commercial International Bank (CIB)</h3>
+            <p>
+                Supported critical financial data processes, enhanced reporting efficiency, and ensured compliance checks in a dynamic banking environment.
+            </p>
+        </div>
+        <div class="card">
+            <h3>Freelance Data Entry – Agri-Maser Website</h3>
+            <p>
+                Efficiently managed and maintained product data, ensuring high accuracy and timely updates that supported seamless website operations.
+            </p>
+        </div>
+    </section>
+
+
+
+    <div class="skills-box page-section" id="skills-box">
+        <h2>Skills & Technologies</h2>
+        <div class="skills-grid">
+            <div class="skill-item">Python</div>
+            <div class="skill-item">SQL</div>
+            <div class="skill-item">Pandas</div>
+            <div class="skill-item">NumPy</div>
+            <div class="skill-item">Power BI</div>
+            <div class="skill-item">Tableau</div>
+            <div class="skill-item">MySQL</div>
+            <div class="skill-item">Data Warehousing</div>
+            <div class="skill-item">Reporting Analysis</div>
+            <div class="skill-item">ETL&ELT</div>
+        </div>
+    </div>
+
+
+    
+    <section id="services" class="page-section">
+        <h2>Services</h2>
+        <div class="projects-grid">
+            <div class="card">
+                <h3>Data Analysis & Reporting</h3>
+                <p>From raw data to powerful insights. I'll help you understand your data, find key trends, and create clear, compelling reports that drive business strategy.</p>
+            </div>
+            <div class="card">
+                <h3>Dashboard Design & Development</h3>
+                <p>Building professional, interactive dashboards with Power BI, Excel, and Tableau to visualize complex data and provide a clear overview for business owners.</p>
+            </div>
+            <div class="card">
+                <h3>Data Cleaning & ETL</h3>
+                <p>I transform messy, unstructured data into clean, usable datasets using efficient ETL/ELT processes to ensure accuracy and reliability for all your analytics projects.</p>
+            </div>
+            <div class="card">
+                <h3>Database Management</h3>
+                <p>Designing and implementing robust database systems from the ground up to ensure data integrity, security, and scalability across platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="page-section">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <a href="about.html" target="_blank">
+                <div class="card">
+                    <h3>Dashboard Design & Development</h3>
+                    <p>
+                        Building professional, interactive dashboards with Power BI, Excel, and Tableau to visualize complex data and provide a clear overview for business owners.
+                    </p>
+                </div>
+            </a>
+            <a href="DBS.html" target="_blank">
+                <div class="card">
+                    <h3>Database Management Systems</h3>
+                    <p>
+Designing and implementing robust database systems from the ground up to ensure data integrity, security, and scalability across platforms                    </p>
+                </div>
+            </a>
+            <a href="" target="_blank">
+                <div class="card">
+                    <h3>GUI Applications for Data Entry</h3>
+                    <p>
+                        Creating user-friendly graphical interfaces to simplify the process of data entry and management, automating tasks and reducing human error.
+                    </p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+        <section id="why-me" class="why-me-list page-section">
+        <h2>Why Work With Me?</h2>
+        <ul>
+            <li>I treat every project like a <strong>strategic business decision</strong>, not just a technical task.</li>
+            <li>My work is characterized by <strong>accuracy, speed, and crystal-clear communication</strong>.</li>
+            <li>I deliver <strong>actionable insights</strong> that empower you to act, not just observe.</li>
+            <li>I specialize in building <strong>intuitive dashboards</strong> that simplify complex data and guide you to the right decisions.</li>
+        </ul>
+        <p>
+            Let’s turn your data into your smartest decision yet. 💡
+        </p>
+    </section>
+
+    <section id="contact" class="page-section">
+        <h2>Get in Touch</h2>
+        <p>Ready to leverage your data for smarter decisions? Let's connect.</p>
+        <p>Email: <a href="mailto:minannjnnj@gmail.com" style="color:var(--accent-blue);">mina.nashaat@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/mina-nashaat-901638364" target="_blank" style="color:var(--accent-blue);">linkedin.com/in/mina-nashaat-901638364</a></p>
+        <p>GitHub: <a href="https://github.com/your-github-handle" target="_blank" style="color:var(--accent-blue);">github.com/your-github-handle</a></p>
+    </section>
+
+    <footer>
+        © 2025 Mina Nashaat. All rights reserved.
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll(".page-section");
+        const reveal = () => {
+            const trigger = window.innerHeight * 0.85;
+            sections.forEach(sec => {
+                const top = sec.getBoundingClientRect().top;
+                if(top < trigger) {
+                    sec.classList.add("show");
+                }
+            });
+        };
+        window.addEventListener("scroll", reveal);
+        document.addEventListener("DOMContentLoaded", reveal);
+    </script>
+</body>
+</html>

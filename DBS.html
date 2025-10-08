@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DataBase Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #e0ecf8, #fdfbfb);
+      color: #1e1e2f;
+    }
+    header {
+      background-color: #0b0c4f;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .project-card {
+      background-color: white;
+      margin-bottom: 2rem;
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+    .project-card h2 {
+      margin-top: 0;
+      color: #0b0c4f;
+    }
+    .project-card button {
+      background-color: #0b0c4f;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    .project-card button:hover {
+      background-color: #1a1b6f;
+    }
+    .project-details {
+      display: none;
+      margin-top: 1rem;
+    }
+    .project-details img {
+      width: 100%;
+      max-width: 600px;
+      display: block;
+      margin: 1rem auto;
+      border-radius: 12px;
+      border: 2px solid #ccc;
+    }
+    .project-details video {
+      width: 100%;
+      max-width: 640px;
+      display: block;
+      margin: 1rem auto;
+      border-radius: 12px;
+      border: 2px solid #ccc;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #0b0c4f;
+      color: white;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My DataBase Projects</h1>
+    <p>SQL • Query • Gui</p>
+  </header>
+
+  <div class="container">
+    <!-- Excel Projects -->
+    <div class="project-card">
+      <h2>Excel Projects</h2>
+      <p>I have worked with large and complex datasets, utilizing Excel to build interactive dashboards and extract meaningful insights.</p>
+
+      <button onclick="toggleDetails('excelDetails1')">View Excel Dashboard</button>
+      <div id="excelDetails1" class="project-details">
+        <img src="1.png" alt="Excel Dashboard Screenshot">
+        <p>I designed an analytical dashboard to visualize product performance, sales, and profits across 10 countries over the past 4 years. The dashboard is built on accurate data and visual analysis to help decision-makers extract clear insights.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-%F0%9F%93%8A-901638364_dataanalysis-dashboarddesign-exceldashboard-activity-7349728841658998784-HzYI">View Post and details in LinkedIn</a>
+      </div>
+
+    </div>
+
+    <!-- Power BI Projects -->
+    <div class="project-card">
+      <h2>Power BI Projects</h2>
+      <p>I have worked with large and complex datasets, utilizing Power BI to build interactive dashboards and extract meaningful insights.</p>
+
+      <button onclick="toggleDetails('powerDetails1')">Top 250 Movie Rating</button>
+      <div id="powerDetails1" class="project-details">
+        <img src="3.png" alt="Power BI Dashboard Screenshot">
+        <p>Recently, I worked on analyzing data for the top 250 highest-rated movies in history.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-%F0%9F%93%8A-901638364_dataanalysis-dashboarddesign-exceldashboard-activity-7351998078414962688-YJGk">View Post and details in LinkedIn</a>
+      </div>
+
+      <button onclick="toggleDetails('powerDetails2')">Fitbit Marketing Campaign Analysis</button>
+      <div id="powerDetails2" class="project-details">
+        <video controls autoplay loop muted>
+          <source src="4.mp4" type="video/mp4">
+        </video>
+        <p>I worked on analyzing data from a marketing campaign for the Fitbit product, where I explored key performance metrics to uncover insights that support strategic decision.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-%F0%9F%93%8A-901638364_dataanalysis-marketinganalytics-powerbi-activity-7353417469169942530-IpXD">View Post and details in LinkedIn</a>
+      </div>
+
+      <button onclick="toggleDetails('powerDetails3')">Product & Territory Performance Overview</button>
+      <div id="powerDetails3" class="project-details">
+        <video controls autoplay loop muted>
+          <source src="5.mp4" type="video/mp4">
+        </video>
+        <p>Product and territory insights showing top-performing regions, product categories, and key areas for growth and optimization.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-%F0%9F%93%8A-901638364_dataanalysis-dashboarddesign-exceldashboard-activity-7355494313746731009-MrMs?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFqBthEBXAVY2rTxzpzMzK5tWyZKargXRpY">View Post and details in LinkedIn</a>
+      </div>
+
+            <button onclick="toggleDetails('powerDetails4')">Sleep & Lifestyle Insights Analysis</button>
+      <div id="powerDetails4" class="project-details">
+        <video controls autoplay loop muted>
+          <source src="6.mp4" type="video/mp4">
+        </video>
+        <p>A health-focused analysis of 374 individuals exploring how age, gender, stress, activity, and profession impact sleep quality.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-%F0%9F%93%8A-901638364_dataanalysis-dashboarddesign-exceldashboard-activity-7354101650984222721-lO4A?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFqBthEBXAVY2rTxzpzMzK5tWyZKargXRpY">View Post and details in LinkedIn</a>
+      </div>
+      <button onclick="toggleDetails('powerDetails5')">From 13,000 Matches to Winning Insights</button>
+      <div id="powerDetails5" class="project-details">
+      <img src="7.png" alt="Power BI Dashboard Screenshot">
+        <p>Analyzing Kaggle football data during my NTI training revealed key trends, performance gaps, and game-changing recommendations.</p>
+        <a href="https://www.linkedin.com/posts/mina-nashaat-901638364_footballanalytics-dataanalysis-sportsdata-activity-7360873468193656832-TwQa?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFqBthEBXAVY2rTxzpzMzK5tWyZKargXRpY">View Post and details in LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Tableau Projects -->
+    <div class="project-card">
+      <h2>Tableau Projects</h2>
+      <p>I have worked with large and complex datasets, utilizing Tableau to build interactive dashboards and extract meaningful insights.</p>
+
+      <button onclick="toggleDetails('tableauDetails1')">Sales Overview Dashboard</button>
+      <div id="tableauDetails1" class="project-details">
+        <img src="5.png" alt="Tableau Dashboard Screenshot">
+        <p>This dashboard provides a sales overview with region-wise comparisons and performance trends.</p>
+        <a href="#">View Post and details in LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Mina Nashaat. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDetails(id) {
+      const details = document.getElementById(id);
+      if (details.style.display === "none" || details.style.display === "") {
+        details.style.display = "block";
+      } else {
+        details.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
